@@ -9,6 +9,7 @@ import type {
   SignShape,
   Unit,
 } from '@richardmcquiston01/holiday-sign-generator';
+import {getImageOptions} from '../lib/customImages.js';
 import {FONT_OPTIONS} from '../lib/fonts.js';
 import type {FormState} from '../lib/formState.js';
 import {withHoliday} from '../lib/formState.js';
@@ -204,7 +205,7 @@ export function SignForm({
             }
           >
             <option value="none">No image</option>
-            {holidayContent.images.map(image => (
+            {getImageOptions(form.holiday).map(image => (
               <option key={image.id} value={image.id}>
                 {image.label}
               </option>

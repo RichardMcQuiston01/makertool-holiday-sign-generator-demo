@@ -56,3 +56,14 @@ body {
 .sign-preview svg .engrave {
   stroke-width: 1.5px;
 }
+
+/*
+  Preview-only: fill the engrave artwork so it reads as laser-engraved
+  (solid) instead of outlined. evenodd keeps letter counters (the holes in
+  "a", "o", "p") open. The downloaded SVG/DXF files are not affected.
+*/
+.sign-preview svg .engrave {
+  fill: #1e293b;
+  fill-rule: evenodd;
+  stroke: #1e293b;
+}

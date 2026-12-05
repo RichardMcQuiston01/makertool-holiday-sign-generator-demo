@@ -1,4 +1,5 @@
 import {getHolidayContent} from '@richardmcquiston01/holiday-sign-generator';
+import {getImageOptions} from './customImages.js';
 import {getUpcomingHoliday} from './holidayCalendar.js';
 import type {
   Holiday,
@@ -40,7 +41,7 @@ export function createDefaultFormState(): FormState {
     customSayingText: '',
     namePrefix: 'From,',
     lastName: 'The Smiths',
-    imageChoice: content.images[0]?.id ?? 'none',
+    imageChoice: getImageOptions(holiday)[0]?.id ?? 'none',
     shape: 'rectangle',
     sayingFontId: 'bigShoulders',
     nameFontId: 'workSans',
@@ -61,6 +62,6 @@ export function withHoliday(form: FormState, holiday: Holiday): FormState {
     ...form,
     holiday,
     sayingChoice: content.sayings[0]?.id ?? 'other',
-    imageChoice: content.images[0]?.id ?? 'none',
+    imageChoice: getImageOptions(holiday)[0]?.id ?? 'none',
   };
 }

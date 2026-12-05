@@ -1,12 +1,19 @@
 import {
+  computeSignLayout,
   createFontRegistry,
+  generateDxfFiles,
   generateSign,
+  generateSvgFiles,
+  resolveSaying,
+  validateSignConfig,
 } from '@richardmcquiston01/holiday-sign-generator';
 import type {
   GeneratedFile,
   GenerateSignError,
+  ImageOption,
   SignConfig,
 } from '@richardmcquiston01/holiday-sign-generator';
+import {findCustomImage} from './customImages.js';
 import {FONT_OPTIONS, loadFontBuffer} from './fonts.js';
 import type {FormState} from './formState.js';
 
@@ -26,7 +33,12 @@ export function buildSignConfig(form: FormState): SignConfig {
       ? {sayingText: form.customSayingText}
       : {sayingId: form.sayingChoice}),
     ...(hasLastName ? {lastName: nameLine} : {}),
-    ...(form.imageChoice !== 'none' ? {imageId: form.imageChoice} : {}),
+    // Supplied artwork isn't in the package catalog, so it is passed to the
+    // layout step directly (see generateWithCustomImage) instead of by id.
+    ...(form.imageChoice !== 'none' &&
+    !findCustomImage(form.holiday, form.imageChoice)
+      ? {imageId: form.imageChoice}
+      : {}),
     font: {
       sayingFont: 'saying',
       ...(hasLastName ? {nameFont: 'name'} : {}),
@@ -68,11 +80,81 @@ export async function generateSignFiles(
     fonts.register('name', nameFontBuffer);
   }
 
+  const customImage = findCustomImage(form.holiday, form.imageChoice);
+  if (customImage) {
+    return generateWithCustomImage(config, fonts, customImage);
+  }
+
   const result = generateSign({config, fonts, format: 'both'});
   if (!result.ok) {
     return {ok: false, message: formatGenerateSignError(result.error)};
   }
   return {ok: true, files: result.value};
+}
+
+/**
+ * Mirrors the package's generateSign() pipeline for artwork that isn't in the
+ * package catalog: the package only resolves image ids it bundles, so the
+ * image is passed to the layout step directly.
+ */
+function generateWithCustomImage(
+  config: SignConfig,
+  fonts: ReturnType<typeof createFontRegistry>,
+  image: ImageOption,
+): {ok: true; files: GeneratedFile[]} | {ok: false; message: string} {
+  const validation = validateSignConfig(config);
+  if (!validation.ok) {
+    return {
+      ok: false,
+      message: validation.error.map(e => `${e.field}: ${e.message}`).join('\n'),
+    };
+  }
+  const validConfig = validation.value;
+
+  const saying = resolveSaying(
+    validConfig.holiday,
+    validConfig.sayingId,
+    validConfig.sayingText,
+  );
+  if (!saying.ok) {
+    return {
+      ok: false,
+      message: `${saying.error.field}: ${saying.error.message}`,
+    };
+  }
+
+  const sayingFont = fonts.get(validConfig.font.sayingFont);
+  if (!sayingFont.ok) {
+    return {ok: false, message: sayingFont.error.message};
+  }
+
+  let nameFont;
+  if (validConfig.lastName && validConfig.font.nameFont) {
+    const nameFontResult = fonts.get(validConfig.font.nameFont);
+    if (!nameFontResult.ok) {
+      return {ok: false, message: nameFontResult.error.message};
+    }
+    nameFont = nameFontResult.value;
+  }
+
+  const layout = computeSignLayout(
+    validConfig,
+    sayingFont.value,
+    nameFont,
+    image,
+    saying.value,
+  );
+  if (!layout.ok) {
+    return {ok: false, message: layout.error.message};
+  }
+
+  return {
+    ok: true,
+    files: [
+      ...generateSvgFiles(layout.value, validConfig.unit),
+      ...generateDxfFiles(layout.value, validConfig.unit),
+    ],
+  };
 }
 
 function formatGenerateSignError(error: GenerateSignError): string {
