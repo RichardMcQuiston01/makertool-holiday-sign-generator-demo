@@ -49,9 +49,9 @@ export function App() {
         <h1 className="text-3xl font-bold tracking-tight">
           Holiday Sign Generator
         </h1>
-        <p className="mx-auto mt-2 max-w-2xl text-slate-400">
-          Design a holiday-themed sign and download laser-ready SVG/DXF cut and
-          engrave files — built on{' '}
+        <p className="mx-auto mt-2 max-w-5xl text-slate-400">
+          Design a holiday sign and download laser-ready SVG/DXF files — built
+          on{' '}
           <a
             className="text-emerald-400 underline hover:text-emerald-300"
             href="https://github.com/RichardMcQuiston01/makertool-holiday-sign-generator"
