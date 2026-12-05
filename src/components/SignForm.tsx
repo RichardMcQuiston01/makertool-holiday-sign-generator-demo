@@ -133,7 +133,7 @@ export function SignForm({
           </select>
         </Field>
 
-        <Field label="Saying">
+        <Field label="Holiday Saying">
           <select
             className={selectClassName}
             value={form.sayingChoice}
@@ -164,7 +164,7 @@ export function SignForm({
           </Field>
         ) : null}
 
-        <Field label="Name prefix (optional)">
+        <Field label="Name Prefix (optional)">
           <input
             className={inputClassName}
             type="text"
@@ -183,7 +183,7 @@ export function SignForm({
           </datalist>
         </Field>
 
-        <Field label="Last name (optional)">
+        <Field label="Last Name (optional)">
           <input
             className={inputClassName}
             type="text"
@@ -212,7 +212,7 @@ export function SignForm({
           </select>
         </Field>
 
-        <Field label="Sign shape">
+        <Field label="Sign Shape">
           <select
             className={selectClassName}
             value={form.shape}
@@ -228,7 +228,7 @@ export function SignForm({
           </select>
         </Field>
 
-        <Field label="Saying font">
+        <Field label="Font">
           <select
             className={selectClassName}
             value={form.sayingFontId}
@@ -245,7 +245,7 @@ export function SignForm({
         </Field>
 
         {hasLastName ? (
-          <Field label="Last name font">
+          <Field label="Last Name Font">
             <select
               className={selectClassName}
               value={form.nameFontId}
