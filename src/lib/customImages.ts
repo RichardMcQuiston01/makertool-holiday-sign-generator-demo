@@ -4,8 +4,8 @@ import type {
   ImageOption,
   PathCommand,
 } from '@richardmcquiston01/holiday-sign-generator';
-import {CHRISTMAS_IMAGE_ART} from './christmasImageArt.js';
-import type {RawImageArt} from './christmasImageArt.js';
+import {SUPPLIED_IMAGE_ART} from './suppliedImageArt.js';
+import type {RawImageArt} from './suppliedImageArt.js';
 
 /** Package catalog images that are replaced by the supplied artwork. */
 const HIDDEN_CATALOG_IMAGE_IDS: Readonly<Partial<Record<Holiday, string[]>>> = {
@@ -53,13 +53,16 @@ function toImageOption(art: RawImageArt): ImageOption {
   return {id: art.id, label: art.label, paths: [parseAbsolutePath(art.d)]};
 }
 
-const CUSTOM_IMAGES: Readonly<
-  Partial<Record<Holiday, readonly ImageOption[]>>
-> = {christmas: CHRISTMAS_IMAGE_ART.map(toImageOption)};
+const customImageCache = new Map<Holiday, readonly ImageOption[]>();
 
 /** Images supplied by this app (not in the package catalog) for a holiday. */
 export function getCustomImages(holiday: Holiday): readonly ImageOption[] {
-  return CUSTOM_IMAGES[holiday] ?? [];
+  let images = customImageCache.get(holiday);
+  if (!images) {
+    images = (SUPPLIED_IMAGE_ART[holiday] ?? []).map(toImageOption);
+    customImageCache.set(holiday, images);
+  }
+  return images;
 }
 
 /** Every image choice shown for a holiday: supplied artwork first, then remaining catalog images. */
