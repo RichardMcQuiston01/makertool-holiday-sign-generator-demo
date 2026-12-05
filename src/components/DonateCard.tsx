@@ -84,8 +84,8 @@ export function DonateCard({
         <img
           src={qrSrc}
           alt="QR code linking to the Ko-fi donation page"
-          width={180}
-          height={180}
+          width={135}
+          height={135}
         />
       </div>
 
