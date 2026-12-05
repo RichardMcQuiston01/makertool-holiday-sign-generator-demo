@@ -27,7 +27,7 @@ export function SvgPreview({files}: SvgPreviewProps) {
 
   if (files.length === 0) {
     return (
-      <div className="flex h-full min-h-72 items-center justify-center rounded-xl border border-dashed border-slate-700 text-slate-500">
+      <div className="flex h-full min-h-72 items-center justify-center rounded-xl border border-dashed border-slate-700 text-slate-400">
         Your sign preview will appear here.
       </div>
     );
@@ -54,7 +54,7 @@ export function SvgPreview({files}: SvgPreviewProps) {
           <button
             type="button"
             onClick={() => downloadFile(svgFile)}
-            className="rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white transition hover:bg-emerald-500"
+            className="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white transition hover:bg-emerald-800"
           >
             Download SVG
           </button>
@@ -63,7 +63,7 @@ export function SvgPreview({files}: SvgPreviewProps) {
           <button
             type="button"
             onClick={() => downloadFile(dxfFile)}
-            className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white transition hover:bg-indigo-500"
+            className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white transition hover:bg-indigo-700"
           >
             Download DXF
           </button>

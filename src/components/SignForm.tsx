@@ -61,7 +61,7 @@ const TAB_OPTIONS: readonly {id: FormTab; label: string}[] = [
 ];
 
 const selectClassName =
-  'rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100 focus:border-emerald-500 focus:outline-none';
+  'rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none';
 const inputClassName = selectClassName;
 
 export function SignForm({
@@ -99,7 +99,7 @@ export function SignForm({
             onClick={() => setActiveTab(tab.id)}
             className={`flex-1 rounded-md px-3 py-2 text-sm font-semibold transition ${
               activeTab === tab.id
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-emerald-700 text-white'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -388,7 +388,7 @@ export function SignForm({
       <button
         type="submit"
         disabled={isGenerating}
-        className="rounded-lg bg-emerald-600 px-4 py-3 font-semibold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60"
+        className="rounded-lg bg-emerald-700 px-4 py-3 font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isGenerating ? 'Generating…' : 'Generate Sign'}
       </button>

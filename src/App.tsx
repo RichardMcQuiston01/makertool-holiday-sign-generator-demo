@@ -34,7 +34,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
-      <div className="w-full bg-emerald-600 px-4 py-2 text-center text-sm font-medium text-white">
+      <div className="w-full bg-emerald-700 px-4 py-2 text-center text-sm font-medium text-white">
         Get Fonts, Images, and More at{' '}
         <a
           className="font-semibold underline hover:text-emerald-100"
