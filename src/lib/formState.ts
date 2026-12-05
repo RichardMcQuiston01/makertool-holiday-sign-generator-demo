@@ -1,4 +1,5 @@
 import {getHolidayContent} from '@richardmcquiston01/holiday-sign-generator';
+import {getUpcomingHoliday} from './holidayCalendar.js';
 import type {
   Holiday,
   ScrewSize,
@@ -29,16 +30,16 @@ export interface FormState {
   readonly screwSize: ScrewSize;
 }
 
-const DEFAULT_HOLIDAY: Holiday = 'christmas';
-
+/** Defaults to the holiday nearest the current date, with sample name text so the first preview is complete. */
 export function createDefaultFormState(): FormState {
-  const content = getHolidayContent(DEFAULT_HOLIDAY);
+  const holiday = getUpcomingHoliday();
+  const content = getHolidayContent(holiday);
   return {
-    holiday: DEFAULT_HOLIDAY,
+    holiday,
     sayingChoice: content.sayings[0]?.id ?? 'other',
     customSayingText: '',
-    namePrefix: '',
-    lastName: '',
+    namePrefix: 'From,',
+    lastName: 'The Smiths',
     imageChoice: content.images[0]?.id ?? 'none',
     shape: 'rectangle',
     sayingFontId: 'bigShoulders',
