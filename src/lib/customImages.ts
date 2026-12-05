@@ -10,6 +10,7 @@ import type {RawImageArt} from './suppliedImageArt.js';
 /** Package catalog images that are replaced by the supplied artwork. */
 const HIDDEN_CATALOG_IMAGE_IDS: Readonly<Partial<Record<Holiday, string[]>>> = {
   christmas: ['tree'],
+  halloween: ['pumpkin'],
 };
 
 /** Parses the generated absolute M/L/C/Z path strings into the package's PathCommand shape. */
