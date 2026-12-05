@@ -34,6 +34,17 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
+      <div className="w-full bg-emerald-600 px-4 py-2 text-center text-sm font-medium text-white">
+        Get Fonts, Images, and More at{' '}
+        <a
+          className="font-semibold underline hover:text-emerald-100"
+          href="https://www.creativefabrica.com/ref/17118442/"
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+        >
+          Creative Fabrica
+        </a>
+      </div>
       <header className="border-b border-slate-800 px-6 py-8 text-center">
         <h1 className="text-3xl font-bold tracking-tight">
           Holiday Sign Generator
